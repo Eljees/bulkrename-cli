@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bulkrename-cli"
+dynamic = ["version"]
+description = "Safe bulk file renamer with regex, numbering, preview by default, collision checks and undo"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Vasilis Papaspyrou" }]
+keywords = ["rename", "files", "batch", "regex", "undo", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: System :: Filesystems",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+bulkrename = "bulkrename_cli.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Vasilis414/bulkrename-cli"
+Issues = "https://github.com/Vasilis414/bulkrename-cli/issues"
+
+[tool.hatch.version]
+path = "src/bulkrename_cli/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bulkrename_cli"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
